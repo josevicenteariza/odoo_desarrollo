@@ -1,12 +1,12 @@
 services:
 #Definimos el servicio Web, en este caso Odoo
-  odoo_josevicente:
+  odoo_joseVicente:
     #Indicamos que imagen de Docker Hub utilizaremos
     image: odoo:20
-    container_name: odoo_josevicente
+    container_name: odoo_joseVicente
     # Esperamos a que PostgreSQL acepte conexiones (no solo a que arranque el contenedor)
     depends_on:
-      postgres_josevicente:
+      postgres_joseVicente:
         condition: service_healthy
 
     # Port Mapping: el puerto 8069 del contenedor se mapea con el mismo puerto en el anfitrión
@@ -24,20 +24,20 @@ services:
     user: root
     # Variables de entorno de Odoo (odoo.conf tiene prioridad sobre ellas)
     environment:
-      - HOST=postgres_josevicente
+      - HOST=postgres_joseVicente
       - USER=odoo
       - PASSWORD=odoo
     # Parámetros al arrancar Odoo
     command: -c /etc/odoo/odoo.conf --dev=all
     networks:
-      - network_josevicente
+      - network_joseVicente
 
 #Definimos el servicio de la base de datos
-  postgres_josevicente:
+  postgres_joseVicente:
     # Odoo 20 exige PostgreSQL >= 16.
     # NO usar postgres:18 con este montaje: la 18 cambia la ruta interna de datos.
     image: postgres:17
-    container_name: postgres_josevicente
+    container_name: postgres_joseVicente
     # Permitiendo acceder a la base de datos desde el host
     ports:
       - 5432:5432
@@ -54,8 +54,8 @@ services:
       timeout: 5s
       retries: 20
     networks:
-      - network_josevicente
+      - network_joseVicente
 
 networks:
-  network_josevicente:
+  network_joseVicente:
     driver: bridge

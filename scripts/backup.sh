@@ -3,8 +3,8 @@
 # Ejecutar desde la raíz del proyecto (donde está docker-compose.yml)
 set -euo pipefail
 
-PG_CONTAINER="postgres_josevicente"              # Nombre del servicio/contenedor de Postgres
-ODOO_CONTAINER="odoo_josevicente"                # Nombre del servicio/contenedor de Odoo
+PG_CONTAINER="postgres_joseVicente"              # Nombre del servicio/contenedor de Postgres
+ODOO_CONTAINER="odoo_joseVicente"                # Nombre del servicio/contenedor de Odoo
 PG_USER="odoo"                              # Usuario de la BD Postgres
 DB_NAME="odoo"                              # Nombre de la BD a respaldar
 BACKUP_DIR="./data/backups"                 # Directorio de backups en el host
