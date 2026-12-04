@@ -1,17 +1,17 @@
-# models/models.py
-from odoo import models, fields, api
+# from odoo import models, fields, api
 
 
-class HolaMundoV3(models.Model):
-    _name = 'hola_mundo_v3.hola_mundo_v3'
-    _description = 'Ejemplo con Scaffold'
+# class hola_mundo_v3(models.Model):
+#     _name = 'hola_mundo_v3.hola_mundo_v3'
+#     _description = 'hola_mundo_v3.hola_mundo_v3'
 
-    name = fields.Char()
-    value = fields.Integer()
-    value2 = fields.Float(compute="_value_pc", store=True)
-    description = fields.Text()
+#     name = fields.Char()
+#     value = fields.Integer()
+#     value2 = fields.Float(compute="_value_pc", store=True)
+#     description = fields.Text()
+#
+#     @api.depends('value')
+#     def _value_pc(self):
+#         for record in self:
+#             record.value2 = float(record.value) / 100
 
-    @api.depends('value')
-    def _value_pc(self):
-        for record in self:
-            record.value2 = float(record.value) / 100

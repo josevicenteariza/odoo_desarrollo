@@ -1,0 +1,2 @@
+id,name,model_id,group_id/id,operation,domain
+access_dish_user,kitchen_josevicente.dish user,kitchen_josevicente.dish,base.group_user,crud,

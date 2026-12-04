@@ -7,13 +7,13 @@
 Long description of module's purpose
     """,
 
-    'author': "Jose Vicente",
+    'author': "My Company",
     'website': "https://www.yourcompany.com",
 
     # Categories can be used to filter modules in modules listing
     # Check https://github.com/odoo/odoo/blob/20.0/odoo/addons/base/data/ir_module_category_data.xml
     # for the full list
-    'category': 'Tools',
+    'category': 'Uncategorized',
     'version': '0.1',
 
     # any module necessary for this one to work correctly
@@ -21,7 +21,7 @@ Long description of module's purpose
 
     # always loaded
     'data': [
-        'security/ir.access.csv',
+        # 'security/ir.model.access.csv',
         'views/views.xml',
         'views/templates.xml',
     ],
@@ -29,6 +29,5 @@ Long description of module's purpose
     'demo': [
         'demo/demo.xml',
     ],
-    'application': True,
 }
 
