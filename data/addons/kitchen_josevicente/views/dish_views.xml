@@ -1,0 +1,45 @@
+<odoo>
+  <data>
+    <!-- explicit list view definition -->
+
+    <record model="ir.ui.view" id="dish_view_list">
+      <field name="name">kitchen_josevicente list</field>
+      <field name="model">kitchen_josevicente.dish</field>
+      <field name="arch" type="xml">
+        <list>
+          <field name="name"/>
+          <field name="price"/>
+          <field name="available"/>
+        </list>
+      </field>
+    </record>
+
+    <record model="ir.ui.view" id="kitchen_josevicente.form">
+      <field name="name">kitchen_josevicente form</field>
+      <field name="model">kitchen_josevicente.dish</field>
+      <field name="arch" type="xml">
+        <form>
+          <sheet>
+            <group>
+              <field name="name"/>
+              <field name="description"/>
+              <field name="price"/>
+              <field name="preparation_time"/>
+              <field name="available"/>
+            </group>
+          </sheet>
+        </form>
+      </field>
+    </record>
+
+
+    <!-- actions opening views on models -->
+
+    <record model="ir.actions.act_window" id="dish_action">
+      <field name="name">Platos</field>
+      <field name="res_model">kitchen_josevicente.dish</field>
+      <field name="view_mode">list,form</field>
+    </record>
+
+  </data>
+</odoo>

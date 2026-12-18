@@ -23,8 +23,9 @@ Long description of module's purpose
     # always loaded
     'data': [
         'security/ir.access.csv',
+        'views/dish_views.xml',
+        'views/category_views.xml',
         'views/views.xml',
-        # 'views/templates.xml',
     ],
     # only loaded in demonstration mode
     # 'demo': [
