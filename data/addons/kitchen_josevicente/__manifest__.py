@@ -25,6 +25,7 @@ Long description of module's purpose
         'security/ir.access.csv',
         'views/dish_views.xml',
         'views/category_views.xml',
+        'views/menu_views.xml',
         'views/views.xml',
     ],
     # only loaded in demonstration mode

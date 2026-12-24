@@ -16,6 +16,9 @@
     
     <menuitem name="Categorías" id="kitchen_josevicente.menu_2_list" parent="kitchen_josevicente.menu_1"
               action="kitchen_josevicente.category_action"/>
+    
+    <menuitem name="Menús" id="kitchen_josevicente.menu_3_list" parent="kitchen_josevicente.menu_1"
+              action="kitchen_josevicente.menu_action"/>
 
   </data>
 </odoo>

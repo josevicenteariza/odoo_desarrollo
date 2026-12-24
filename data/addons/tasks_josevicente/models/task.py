@@ -3,11 +3,11 @@ from datetime import timedelta
 from odoo.exceptions import ValidationError
 import logging
 
+_logger = logging.getLogger(__name__)
+
 class Task(models.Model):
     _name = 'tasks_josevicente.task'
     _description = 'Tareas de desarrollo'
-    
-    _logger = logging.getLogger(__name__)
 
     name = fields.Char(string="Nombre")
     description = fields.Text(string="Descripción")

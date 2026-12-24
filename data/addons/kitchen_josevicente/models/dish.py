@@ -2,62 +2,82 @@ from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 import logging
 
+_logger = logging.getLogger(__name__)
+
 class Dish(models.Model):
     _name = 'kitchen_josevicente.dish'
     _description = 'Plato de la carta'
-    
-    _logger = logging.getLogger(__name__)
 
     name = fields.Char(string="Nombre")
     description = fields.Text(string="Descripción")
+
+    _name_unique = models.Constraint(
+        'UNIQUE(name)',
+        'El nombre del plato no puede estar repetido.'
+    )
     
     price = fields.Float(
-        float="Precio",
+        string="Precio",
         required=True,
         help="Precio del plato"
     )
     
     preparation_time = fields.Integer(
-        Integer="Tiempo de preparación",
+        string="Tiempo de preparación",
         help="Tiempo que tarda en prepararse el plato"
     )
     
     available = fields.Boolean(
-        Boolean="Disponible",
+        string="Disponible",
         default=True,
         help="Estado del plato"
     )
     
     discount = fields.Float(
         string="Descuento(%)",
-        default=True,
+        default=0.0,
         help="Estado del plato"
     )
     
     price_with_vat = fields.Float(
-    string="Código",
+    string="Precio con IVA",
     compute="_compute_price_with_vat",
+    store=True,
     help="Código generado automáticamente a partir de la categoría"
     )
     
     final_price = fields.Float(
         string = "Precio final",
-        required = True,
         compute="_compute_final_price",
         store=True,
         help = "Precio final del plato"
     )
-    
-    category_id = fields.Many2one(
-        'kitchen_josevicente.category',
-        string="Plato",
-        ondelete='set null',
-        help="Categoría a la que pertenece este plato")
 
     code = fields.Char(
         string="Código",
         compute="_compute_code",
         help="Código generado automáticamente a partir de la categoría")
+
+    @api.model
+    def _default_category(self):
+        category = self.env['kitchen_josevicente.category'].search(
+            [('name', '=', 'Sin clasificar')],
+            limit=1
+        )
+
+        if not category:
+            _logger.warning(
+                "No existe la categoría 'Sin clasificar'."
+            )
+
+        return category
+
+    category_id = fields.Many2one(
+            'kitchen_josevicente.category',
+            string="Categoría",
+            ondelete='set null',
+            default=_default_category,
+            help="Categoría a la que pertenece este plato")
 
     @api.depends('category_id.name')
     def _compute_code(self):
@@ -77,7 +97,7 @@ class Dish(models.Model):
     @api.depends('price', 'discount')
     def _compute_final_price(self):
         for dish in self:
-            dish.price * (1 - dish.discount / 100.0)
+            dish.final_price = dish.price * (1 - dish.discount / 100.0)
             if dish.discount == 0:
                 dish.final_price = dish.price
                 
@@ -96,7 +116,7 @@ class Dish(models.Model):
                     "El tiempo de preparación debe estar entre 1 y 240 minutos.")
                 
     @api.constrains('discount')
-    def _check_price(self):
+    def _check_discount(self):
         for dish in self:
            if dish.discount and not 0 <= dish.discount <= 100:
                 raise ValidationError(

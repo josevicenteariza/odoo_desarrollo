@@ -2,6 +2,10 @@ from odoo import models, fields, api
 from odoo.exceptions import ValidationError
 
 class Menu(models.Model):
+    _name = 'kitchen_josevicente.menu'
+    _description = 'Menú de cocina'
+
+    name = fields.Char(string="Nombre", required=True)
 
     total_price = fields.Float(
         string = "Precio final",
@@ -10,18 +14,37 @@ class Menu(models.Model):
         store=True,
         help = "Precio total del menú"
     )
+
+    is_active = fields.Boolean(
+    string="Activo",
+    default=True
+    )
+
+    date_start = fields.Date(
+        string="Fecha de inicio",
+        default=fields.Date.context_today
+    )
+
+    date_end = fields.Date(
+        string="Fecha de fin"
+    )
+
+    user_id = fields.Many2one(
+        'res.users',
+        string="Responsable",
+        default=lambda self: self.env.user
+    )
     
     dish_ids = fields.Many2many(
         'kitchen_josevicente.dish',
-        string="Plato",
+        string="Platos",
         ondelete='cascade',
         help="Platos que se incluyen en este menú"
     )
     
-    
     @api.depends('dish_ids.final_price')
-    def _compute_code(self):
-        for dish in self:
+    def _compute_total_price(self):
+        for menu in self:
             # mapped() extrae el valor de un campo de todos los registros
             # y sum() suma la lista resultante
             prices = menu.dish_ids.mapped('final_price')
@@ -33,11 +56,11 @@ class Menu(models.Model):
             if menu.is_active and not menu.dish_ids:
                 raise ValidationError(
                     "El menú activo debe tener platos.")
-                
-                
-    @api.constrains('dish_ids')
-    def _check_dish_name_unique(self):
+
+    @api.constrains('date_start', 'date_end')
+    def _check_dates(self):
         for menu in self:
-            if not menu.dish_ids._name_unique:
+            if menu.date_end and menu.date_end < menu.date_start:
                 raise ValidationError(
-                    "El nombre del plato no puede estar repetido.")
+                    "La fecha de fin no puede ser anterior a la fecha de inicio."
+                )

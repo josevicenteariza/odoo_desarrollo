@@ -22,10 +22,15 @@
           <sheet>
             <group>
               <field name="name"/>
-              <field name="description"/>
-              <field name="price"/>
-              <field name="preparation_time"/>
-              <field name="available"/>
+            <field name="description"/>
+            <field name="category_id"/>
+            <field name="price"/>
+            <field name="discount"/>
+            <field name="price_with_vat"/>
+            <field name="final_price"/>
+            <field name="preparation_time"/>
+            <field name="available"/>
+            <field name="code"/>
             </group>
           </sheet>
         </form>
